@@ -1,0 +1,87 @@
+// Use DBML to define your database structure
+// Docs: https://dbml.dbdiagram.io/docs
+
+Table Sport {
+  sport_id int [pk, increment]
+  name varchar
+  season_length_games int
+  num_players_active int
+}
+
+Table Team {
+  team_id int [pk, increment]
+  name varchar
+  sport_id int
+}
+
+Table Player {
+  player_id int [pk, increment]
+  name varchar
+  height_inches int
+  weight_pounds int
+  position varchar
+  team_id int
+}
+
+Table Game {
+  game_id int [pk, increment]
+  sport_id int
+  home_team_id int
+  away_team_id int
+  date date
+  home_score int
+  away_score int
+}
+
+Table nba_player_stats {
+  stat_id int [pk, increment]
+  game_id int
+  player_id int
+  points int
+  assists int
+  rebounds int
+  minutes float
+  steals int
+  blocks int
+  ft_made int
+  ft_attempted int
+  threept_made int
+  threept_attempted int
+}
+
+Table mlb_player_stats {
+  stat_id int [pk, increment]
+  game_id int
+  player_id int
+  at_bats int
+  hits int
+  ERA float
+}
+
+Table Injury {
+  injury_id int [pk, increment]
+  player_id int
+  date date
+  description varchar
+  status varchar
+}
+
+Table Insight {
+  insight_id int [pk, increment]
+  game_id int
+  insight_text varchar
+  insight_type varchar
+  created_at timestamp
+}
+
+Ref: Team.sport_id > Sport.sport_id
+Ref: Player.team_id > Team.team_id
+Ref: Game.sport_id > Sport.sport_id
+Ref: Game.home_team_id > Team.team_id
+Ref: Game.away_team_id > Team.team_id
+Ref: nba_player_stats.game_id > Game.game_id
+Ref: nba_player_stats.player_id > Player.player_id
+Ref: mlb_player_stats.game_id > Game.game_id
+Ref: mlb_player_stats.player_id > Player.player_id
+Ref: Injury.player_id > Player.player_id
+Ref: Insight.game_id > Game.game_id
